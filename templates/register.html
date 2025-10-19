@@ -4,6 +4,7 @@
 <head>
     <title>Register</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <div class="login-container">
@@ -11,18 +12,88 @@
         {% if error %}
             <p class="error">{{ error }}</p>
         {% endif %}
+        
         <form method="POST">
             {% csrf_token %}
             <input type="text" name="username" placeholder="Username" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <select name="role" required>
+            
+            <div class="password-field-container">
+                <input type="password" name="password" id="password_input" placeholder="Password" required>
+                <span class="password-toggle" onclick="togglePasswordVisibility()">
+                    <i id="eye_icon" class="fas fa-eye-slash"></i>
+                </span>
+            </div>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="name" placeholder="Full Name" required>
+
+            <select name="role" id="role_select" required onchange="showRoleFields()">
                 <option value="">Select Role</option>
                 <option value="student">Student</option>
                 <option value="teacher">Teacher</option>
             </select>
+
+            <div id="teacher_fields" style="display:none;">
+                <input type="text" name="subject" placeholder="Subject">
+                <input type="text" name="qualification" placeholder="Qualification (e.g., M.A., B.Ed.)">
+                <input type="text" name="experience" placeholder="Experience (e.g., 5 years)">
+                <input type="text" name="specialization" placeholder="Specialization">
+            </div>
+
+            <div id="student_fields" style="display:none;">
+                <input type="text" name="course" placeholder="Course (e.g., B.Tech)">
+                <input type="text" name="year" placeholder="Year (e.g., 3rd Year)">
+            </div>
+
             <button type="submit">Register</button>
         </form>
         <a href="{% url 'login' %}">Already have an account? Login</a>
     </div>
+
+    <script>
+        function showRoleFields() {
+            var role = document.getElementById('role_select').value;
+            
+            var teacherFieldsDiv = document.getElementById('teacher_fields');
+            var studentFieldsDiv = document.getElementById('student_fields');
+
+            var teacherInputs = teacherFieldsDiv.querySelectorAll('input');
+            var studentInputs = studentFieldsDiv.querySelectorAll('input');
+            
+            // --- Reset all fields first ---
+            teacherFieldsDiv.style.display = 'none';
+            studentFieldsDiv.style.display = 'none';
+            
+            teacherInputs.forEach(input => { input.required = false; });
+            studentInputs.forEach(input => { input.required = false; });
+
+            // --- Show/Require specific fields based on role ---
+            if (role === 'teacher') {
+                teacherFieldsDiv.style.display = 'block';
+                teacherInputs.forEach(input => {
+                    input.required = true;
+                });
+            } else if (role === 'student') {
+                studentFieldsDiv.style.display = 'block';
+                studentInputs.forEach(input => {
+                    input.required = true;
+                });
+            }
+        }
+
+        function togglePasswordVisibility() {
+            var passwordInput = document.getElementById('password_input');
+            var icon = document.getElementById('eye_icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            }
+        }
+    </script>
 </body>
 </html>

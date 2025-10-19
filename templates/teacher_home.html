@@ -7,11 +7,12 @@
     <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
     <style>
         body {
-    background: url('https://images.unsplash.com/photo-1581091215369-973e5f7ed162?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
-    background-size: cover;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #fff;
-}
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
         .banner {
             background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
             color: white;
@@ -23,34 +24,17 @@
             max-width: 90%;
             box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
+        .card {
+            background-color: rgba(255,255,255,0.92);
+            color: #000;
+            border-radius: 10px;
+        }
         .card-header {
             font-weight: bold;
         }
-        .btn-edit {
-            background-color: #ffc107;
-            color: white;
-        }
-        .btn-delete {
-            background-color: #dc3545;
-            color: white;
-        }
-        .btn-add {
-            background-color: #198754;
-            color: white;
-        }
-        .stat-card, .notifications-card {
-            border-radius: 10px;
-            color: #000;
-        }
-        .container .card {
-            background-color: rgba(255,255,255,0.95);
-            color: #000;
-        }
-        .list-group-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        .btn-edit { background-color: #ffc107; color: white; }
+        .btn-delete { background-color: #dc3545; color: white; }
+        .btn-add { background-color: #198754; color: white; }
         .top-buttons {
             position: absolute;
             top: 10px;
@@ -58,14 +42,23 @@
             display: flex;
             gap: 10px;
         }
+        .profile-section h5 {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+        .list-group-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
     </style>
 </head>
 <body>
 
 <!-- Top Buttons: Home + Logout -->
 <div class="top-buttons">
-    <a href="{% url 'landing_page' %}" class="btn btn-secondary btn-sm">Home</a>
-    <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+    <a href="{% url 'landing_page' %}" class="btn btn-secondary btn-sm">🏠 Home</a>
+    <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">🚪 Logout</a>
 </div>
 
 <!-- Banner -->
@@ -73,23 +66,37 @@
     🎓 Teacher Dashboard - {{ request.user.username }}
 </div>
 
+<!-- Teacher Profile Section -->
+<div class="container mb-4">
+    <div class="card shadow p-4 profile-section">
+        <h5>👩‍🏫 Professional Information</h5>
+        <hr>
+        <p><strong>Name:</strong> {{ teacher.name }}</p>
+        <p><strong>Subject:</strong> {{ teacher.subject }}</p>
+        <p><strong>Qualification:</strong> {{ teacher.qualification|default:"M.A., B.Ed." }}</p>
+        <p><strong>Experience:</strong> {{ teacher.experience|default:"5 years" }}</p>
+        <p><strong>Specialization:</strong> {{ teacher.specialization|default:"Educational Psychology" }}</p>
+        <p><strong>Email:</strong> {{ teacher.email|default:"teacher@example.com" }}</p>
+    </div>
+</div>
+
 <!-- Stats & Notifications -->
 <div class="container py-3">
     <div class="row g-4">
         <div class="col-md-4">
-            <div class="card shadow stat-card text-center p-3">
+            <div class="card shadow text-center p-3">
                 <h5>Total Teachers</h5>
                 <p class="fs-4">{{ teachers|length }}</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card shadow stat-card text-center p-3">
+            <div class="card shadow text-center p-3">
                 <h5>Total Students</h5>
                 <p class="fs-4">{{ students|length }}</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card shadow notifications-card p-3">
+            <div class="card shadow p-3">
                 <h5>Notifications</h5>
                 <ul>
                     {% for note in notifications %}
